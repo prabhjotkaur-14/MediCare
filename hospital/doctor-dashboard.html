@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - QueueLess</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background: #07111f; color: white; min-height: 100vh; }
+        nav { height: 70px; padding: 0 5%; display: flex; align-items: center; justify-content: space-between; background: #0d1a2b; border-bottom: 1px solid #26364a; }
+        .logo { font-size: 21px; font-weight: bold; }
+        .admin-name { color: #b6c1cb; margin-right: 12px; }
+        .logout { padding: 9px 18px; background: #2388ff; color: white; border: 0; border-radius: 6px; cursor: pointer; }
+        main { width: 90%; max-width: 1200px; margin: auto; padding: 40px 0; }
+        .welcome { margin-bottom: 35px; }
+        .welcome h1 { font-size: 32px; margin-bottom: 8px; }
+        .welcome p { color: #8998aa; }
+        h2 { font-size: 20px; margin: 25px 0 12px; color: #55aaff; }
+        table { width: 100%; border-collapse: collapse; background: #111d2d; border-radius: 10px; overflow: hidden; }
+        th, td { padding: 11px; border-bottom: 1px solid #26364a; text-align: left; font-size: 14px; }
+        th { color: #55aaff; }
+        @media (max-width: 800px) { table { display: block; overflow-x: auto; } }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">MediCare | Doctor Panel</div>
+        <div>
+            <span class="admin-name" id="navName">Doctor</span>
+            <button class="logout" id="logoutButton">Logout</button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="welcome">
+            <h1>Hello, <span id="doctorName">Doctor</span> 👋</h1>
+            <p>Today's patients from the QueueLess Patient Flow.</p>
+        </div>
+
+        <h2>🧑‍⚕️ Patient Flow</h2>
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Patient</th><th>Phone</th><th>Email</th><th>Priority</th><th>Department</th><th>Date / Time</th></tr>
+            </thead>
+            <tbody id="patients"><tr><td colspan="7">Loading...</td></tr></tbody>
+        </table>
+
+        <h2>🕐 Duty Roster</h2>
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Name</th><th>Role / Department</th><th>Shift / Status</th></tr>
+            </thead>
+            <tbody id="shifts"><tr><td colspan="4">Loading...</td></tr></tbody>
+        </table>
+    </main>
+
+    <script>
+      const esc=v=>String(v??'-').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      async function api(url,options={}){const r=await fetch(url,{credentials:'same-origin',...options});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.message||d.error||'Request failed');return d}
+      function fillAppointments(rows){const el=document.getElementById('patients');el.innerHTML=rows.length?rows.map(a=>'<tr><td>'+esc(a.patientName)+'</td><td>'+esc(a.patientPhone||'—')+'</td><td>'+esc(a.patientEmail||'—')+'</td><td>'+esc(a.priority)+'</td><td>'+esc(a.department)+'</td><td>'+esc(a.date)+' / '+esc(a.time)+'</td></tr>').join(''):'<tr><td colspan="6">No patients have booked with you yet.</td></tr>'}
+      (async()=>{const me=await api('/api/auth/me');document.getElementById('doctorName').innerText=me.user.name;document.getElementById('navName').innerText=me.user.email;const result=await api('/api/appointments/doctor');fillAppointments(result.appointments||[]);const roster=await api('/api/doctors/mine').catch(()=>({doctor:null}));const rows=roster.doctor?[roster.doctor]:[];document.getElementById('shifts').innerHTML=rows.length?rows.map(r=>'<tr><td>'+esc(String(r._id||'').slice(-6))+'</td><td>'+esc(r.name)+'</td><td>Doctor · '+esc(r.department)+'</td><td>'+esc(r.shift)+' · '+esc(r.status)+'</td></tr>').join(''):'<tr><td colspan="4">No duty roster entries yet.</td></tr>'})().catch(e=>{document.getElementById('patients').innerHTML='<tr><td colspan="6">'+esc(e.message)+'</td></tr>'});
+      document.getElementById('logoutButton').addEventListener('click',async()=>{try{await api('/api/auth/logout',{method:'POST'})}finally{window.location.href='/index.html'}});
+    </script>
+
+</body>
+
+</html>

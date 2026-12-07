@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - QueueLess</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #07111f;
+            color: white;
+            min-height: 100vh;
+        }
+
+        nav {
+            height: 70px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #0d1a2b;
+            border-bottom: 1px solid #26364a;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .admin-name {
+            color: #b6c1cb;
+            margin-right: 15px;
+        }
+
+        .logout {
+            padding: 9px 18px;
+            background: #2388ff;
+            color: white;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 0;
+        }
+
+        .welcome {
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #8998aa;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .dashboard-box {
+            display: block;
+            text-decoration: none;
+            color: white;
+            background: #192432;
+            padding: 25px;
+            min-height: 190px;
+            border-radius: 12px;
+            border: 1px solid #26364a;
+            transition: 0.3s;
+        }
+
+        .dashboard-box:hover {
+            transform: translateY(-5px);
+            border-color: #2388ff;
+            background: #14243a;
+        }
+
+        .icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-box h2 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-box p {
+            color: #8998aa;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .number {
+            font-size: 22px;
+            color: #55aaff;
+            font-weight: bold;
+        }
+
+        @media (max-width: 950px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <script src="queueless-sync.js"></script>
+
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            MediCare | Admin Panel
+        </div>
+
+        <div>
+            <span class="admin-name">
+                Admin
+            </span>
+
+            <button class="logout" id="logoutButton">
+                Logout
+            </button>
+        </div>
+    </nav>
+
+    <main>
+
+        <div class="welcome">
+            <h1>
+                Hello, Admin 👋
+            </h1>
+
+            <p>
+                Welcome to the QueueLess Hospital Management Dashboard.
+            </p>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <a href="care-team.html" class="dashboard-box">
+
+                <div class="icon">
+                    🩺
+                </div>
+
+                <h2>
+                    Care Team
+                </h2>
+
+                <p>
+                    Manage doctors and nurses, their IDs, names and availability.
+                </p>
+
+                <br>
+
+                <p>
+                    Available:
+                    <span class="number" id="careCount">
+                        0
+                    </span>
+                </p>
+
+            </a>
+
+
+            <a href="hospital-crew.html" class="dashboard-box">
+
+                <div class="icon">
+                    👥
+                </div>
+
+                <h2>
+                    Hospital Crew
+                </h2>
+
+                <p>
+                    Manage cleaners, plumbers, cooks, security and other staff.
+                </p>
+
+                <br>
+
+                <p>
+                    Total Staff:
+                    <span class="number" id="crewCount">
+                        0
+                    </span>
+                </p>
+
+            </a>
+
+
+            <a href="duty-roster.html" class="dashboard-box">
+
+                <div class="icon">
+                    🕐
+                </div>
+
+                <h2>
+                    Duty Roster
+                </h2>
+
+                <p>
+                    Manage Morning, Afternoon and Night shifts.
+                </p>
+
+                <br>
+
+                <p>
+                    Active Shifts:
+                    <span class="number">
+                        3
+                    </span>
+                </p>
+
+            </a>
+
+
+            <a href="patient-flow.html" class="dashboard-box">
+
+                <div class="icon">
+                    🧑‍⚕️
+                </div>
+
+                <h2>
+                    Patient Flow
+                </h2>
+
+                <p>
+                    View today's patients and emergency priority.
+                </p>
+
+                <br>
+
+                <p>
+                    Patients:
+                    <span class="number" id="patientCount">
+                        0
+                    </span>
+                </p>
+
+            </a>
+
+
+            <a href="patient-voice.html" class="dashboard-box">
+
+                <div class="icon">
+                    📢
+                </div>
+
+                <h2>
+                    Patient Voice
+                </h2>
+
+                <p>
+                    View patient complaints and reported problems.
+                </p>
+
+                <br>
+
+                <p>
+                    Complaints:
+                    <span class="number" id="complaintCount">
+                        0
+                    </span>
+                </p>
+
+            </a>
+
+
+            <a href="finance-desk.html" class="dashboard-box">
+
+                <div class="icon">
+                    💳
+                </div>
+
+                <h2>
+                    Finance Desk
+                </h2>
+
+                <p>
+                    Track paid and pending hospital bills.
+                </p>
+
+                <br>
+
+                <p>
+                    Pending:
+                    <span class="number" id="pendingCount">
+                        0
+                    </span>
+                </p>
+
+            </a>
+
+
+            <a href="stay-care.html" class="dashboard-box">
+
+                <div class="icon">
+                    🛏️
+                </div>
+
+                <h2>
+                    Stay & Care
+                </h2>
+
+                <p>
+                    View available rooms, prices and facilities.
+                </p>
+
+                <br>
+
+                <p>
+                    Available Rooms:
+                    <span class="number" id="roomCount">
+                        0
+                    </span>
+                </p>
+
+            </a>
+
+
+            <a href="supply-hub.html" class="dashboard-box">
+
+                <div class="icon">
+                    📦
+                </div>
+
+                <h2>
+                    Supply Hub
+                </h2>
+
+                <p>
+                    Monitor hospital supplies and low-stock items.
+                </p>
+
+                <br>
+
+                <p>
+                    Low Stock:
+                    <span class="number" id="supplyCount">
+                        0
+                    </span>
+                </p>
+
+            </a>
+
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('logoutButton').addEventListener('click', async () => {
+            try { await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' }); }
+            finally { window.location.href = '/admin/admin-login.html'; }
+        });
+
+        function getData(key) {
+            return JSON.parse(localStorage.getItem(key)) || [];
+        }
+
+
+        document.getElementById("careCount").innerText =
+            getData("doctors").filter(x => x.status == "Available").length +
+            getData("nurses").filter(x => x.status == "On Duty").length;
+
+
+        document.getElementById("crewCount").innerText =
+            getData("crew").length;
+
+
+        document.getElementById("patientCount").innerText =
+            getData("patients").length;
+
+
+        document.getElementById("complaintCount").innerText =
+            getData("complaints").length;
+
+
+        document.getElementById("pendingCount").innerText =
+            getData("bills").filter(x => x.status == "Pending").length;
+
+
+        document.getElementById("roomCount").innerText =
+            getData("rooms").filter(x => x.status == "Available").length;
+
+
+        document.getElementById("supplyCount").innerText =
+            getData("supplies").filter(x => x.quantity <= x.minimum).length;
+
+    </script>
+
+</body>
+
+</html>

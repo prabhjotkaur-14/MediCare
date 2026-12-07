@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Care Team</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #07111f;
+            color: white;
+        }
+
+        header {
+            background: #111d2d;
+            padding: 20px 5%;
+            border-bottom: 1px solid #26364a;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1400px;
+            margin: 25px auto;
+        }
+
+        a.back {
+            color: #55aaff;
+            text-decoration: none;
+        }
+
+        .form {
+            background: #111d2d;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        input,
+        select {
+            padding: 11px;
+            border: 0;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 11px 16px;
+            border: 0;
+            border-radius: 6px;
+            background: #2388ff;
+            color: white;
+            cursor: pointer;
+        }
+
+        .delete {
+            background: #d9534f;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #111d2d;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 11px;
+            border-bottom: 1px solid #26364a;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            color: #55aaff;
+        }
+
+        .note {
+            color: #8998aa;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 800px) {
+
+            .form {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+
+        }
+
+    </style>
+
+    <script src="queueless-sync.js"></script>
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>
+            🩺 Care Team
+        </h1>
+
+    </header>
+
+
+    <div class="container">
+
+        <a class="back" href="admin-dashboard.html">
+            ← Back to Dashboard
+        </a>
+
+
+        <p class="note">
+            Manage doctors and nurses.
+            Add as many records as needed.
+        </p>
+
+
+        <div class="form">
+
+            <input
+                id="name"
+                placeholder="Doctor/Nurse Name"
+            >
+
+            <input
+                id="spec"
+                placeholder="Specialization (doctor only)"
+            >
+
+            <input
+                id="email"
+                placeholder="Email"
+            >
+
+            <input
+                id="phone"
+                placeholder="Phone"
+            >
+
+
+            <select id="type">
+
+                <option value="Doctor">
+                    Doctor
+                </option>
+
+                <option value="Nurse">
+                    Nurse
+                </option>
+
+            </select>
+
+
+            <select id="shift">
+
+                <option>
+                    Morning
+                </option>
+
+                <option>
+                    Afternoon
+                </option>
+
+                <option>
+                    Night
+                </option>
+
+            </select>
+
+
+            <select id="status">
+
+                <option>
+                    Available
+                </option>
+
+                <option>
+                    Busy
+                </option>
+
+                <option>
+                    On Duty
+                </option>
+
+                <option>
+                    Off Duty
+                </option>
+
+            </select>
+
+
+            <button onclick="addPerson()">
+                Add Person
+            </button>
+
+        </div>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        ID
+                    </th>
+
+                    <th>
+                        Type
+                    </th>
+
+                    <th>
+                        Name
+                    </th>
+
+                    <th>
+                        Specialization
+                    </th>
+
+                    <th>
+                        Email
+                    </th>
+
+                    <th>
+                        Phone
+                    </th>
+
+                    <th>
+                        Shift
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th>
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="table">
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <script>
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let doctors=[], nurses=JSON.parse(localStorage.getItem('nurses'))||[];
+async function api(url,opts={}){const r=await fetch(url,{credentials:'same-origin',headers:{'Content-Type':'application/json',...(opts.headers||{})},...opts});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.message||'Request failed');return d}
+async function load(){try{const d=await api('/api/doctors/manage');doctors=d.doctors||[];display()}catch(e){alert('Could not load doctors: '+e.message)}}
+async function addPerson(){
+ const type=$('type').value, name=$('name').value.trim(), email=$('email').value.trim(), phone=$('phone').value.trim();
+ if(!name||!email||!phone){alert('Fill all details');return}
+ const person={name,email,phone,department:$('spec').value.trim(),shift:$('shift').value,status:$('status').value};
+ try{
+  if(type==='Doctor'){if(!person.department){alert('Enter doctor department/specialization');return}await api('/api/doctors/manage',{method:'POST',body:JSON.stringify(person)});await load()}
+  else {nurses.push({id:'N'+String(nurses.length+1).padStart(3,'0'),...person,spec:person.department});localStorage.setItem('nurses',JSON.stringify(nurses));display()}
+  document.querySelectorAll('.form input').forEach(x=>x.value='');
+ }catch(e){alert(e.message)}
+}
+async function del(type,i){
+ if(type==='Doctor'){try{await api('/api/doctors/manage/'+encodeURIComponent(doctors[i]._id),{method:'DELETE'});await load()}catch(e){alert(e.message)}}
+ else {nurses.splice(i,1);localStorage.setItem('nurses',JSON.stringify(nurses));display()}
+}
+async function editDoctor(i){
+ const d=doctors[i], name=prompt('Doctor name',d.name);if(name===null)return;
+ const department=prompt('Department / specialization',d.department);if(department===null)return;
+ const email=prompt('Email',d.email||'');if(email===null)return;
+ const phone=prompt('Phone',d.phone||'');if(phone===null)return;
+ const shift=prompt('Shift (Morning/Afternoon/Night)',d.shift||'Morning');if(shift===null)return;
+ const status=prompt('Status (Available/Busy/On Duty/Off Duty)',d.status||'Available');if(status===null)return;
+ try{await api('/api/doctors/manage/'+encodeURIComponent(d._id),{method:'PUT',body:JSON.stringify({name,department,email,phone,shift,status})});await load();alert('Doctor details updated. Linked doctor account and dashboard will reflect the changes.')}catch(e){alert(e.message)}
+}
+function display(){
+ const all=[...doctors.filter(x=>x.active!==false).map((x,i)=>({...x,type:'Doctor',i,spec:x.department,id:String(x._id).slice(-6)})),...nurses.map((x,i)=>({...x,type:'Nurse',i,spec:x.spec||''}))];
+ $('table').innerHTML=all.map(x=>`<tr><td>${esc(x.id)}</td><td>${x.type}</td><td>${esc(x.name)}</td><td>${esc(x.spec||'-')}</td><td>${esc(x.email)}</td><td>${esc(x.phone)}</td><td>${esc(x.shift)}</td><td>${esc(x.status)}</td><td>${x.type==='Doctor'?`<button onclick="editDoctor(${x.i})">Edit</button>`:''} <button class="delete" onclick="del('${x.type}',${x.i})">Deactivate/Delete</button></td></tr>`).join('')||'<tr><td colspan="9">No team members yet.</td></tr>';
+}
+load();
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+            margin: 0;
+
+            background-color: #07111f;
+
+            color: white;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            min-height: 100vh;
+        }
+
+
+        .login-box {
+            width: 380px;
+
+            padding: 35px;
+
+            background-color: #111d2d;
+
+            border: 1px solid #26364a;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+
+        .logo {
+            font-size: 40px;
+
+            margin-bottom: 10px;
+        }
+
+
+        h1 {
+            margin: 0 0 10px 0;
+
+            font-size: 28px;
+        }
+
+
+        .subtitle {
+            color: #9aa8b8;
+
+            margin-bottom: 25px;
+
+            font-size: 14px;
+        }
+
+
+        .input-group {
+            text-align: left;
+
+            margin-bottom: 15px;
+        }
+
+
+        .input-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-size: 14px;
+
+            color: #d5dce4;
+        }
+
+
+        input {
+            width: 100%;
+
+            padding: 12px;
+
+            background-color: #07111f;
+
+            color: white;
+
+            border: 1px solid #26364a;
+
+            border-radius: 6px;
+
+            outline: none;
+
+            font-size: 14px;
+        }
+
+
+        input:focus {
+            border-color: #2388ff;
+        }
+
+
+        input::placeholder {
+            color: #718096;
+        }
+
+
+        .login-button {
+            width: 100%;
+
+            padding: 12px;
+
+            margin-top: 10px;
+
+            background-color: #2388ff;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+
+            font-weight: bold;
+        }
+
+
+        .login-button:hover {
+            background-color: #439aff;
+        }
+
+
+        #error {
+            color: #ff6b6b;
+
+            font-size: 14px;
+
+            margin-top: 15px;
+
+            min-height: 20px;
+        }
+
+
+        .back {
+            display: inline-block;
+
+            margin-top: 15px;
+
+            color: #55aaff;
+
+            text-decoration: none;
+
+            font-size: 13px;
+        }
+
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="login-box">
+
+
+        <div class="logo">
+            🏥
+        </div>
+
+
+        <h1>
+            Admin Login
+        </h1>
+
+
+        <p class="subtitle">
+            QueueLess Hospital Management
+        </p>
+
+
+        <form id="loginForm">
+
+
+            <div class="input-group">
+
+                <label for="username">
+                    Admin Email
+                </label>
+
+                <input
+                    type="email"
+                    id="username"
+                    placeholder="Enter Admin Email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter Password"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                id="loginButton"
+                type="submit"
+                class="login-button"
+            >
+                Login
+            </button>
+
+
+            <p id="error"></p>
+
+
+        </form>
+
+
+        <a
+            href="../index.html"
+            class="back"
+        >
+            ← Back to Home
+        </a>
+
+
+    </div>
+
+
+    <script>
+        // Clear hospital tables cached in this browser by a previous admin session.
+        ['doctors','nurses','crew','shifts','patients','complaints','bills','rooms','supplies','admins'].forEach(k => localStorage.removeItem(k));
+        const loginForm = document.getElementById('loginForm');
+        const errorElement = document.getElementById('error');
+        const loginButton = document.getElementById('loginButton');
+        loginForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            errorElement.textContent = '';
+            loginButton.disabled = true;
+            loginButton.textContent = 'Logging in...';
+            const email = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            try {
+                const response = await fetch('/api/admin/login', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin', body: JSON.stringify({ email, password })
+                });
+                const result = await response.json();
+                if (!response.ok) { errorElement.textContent = result.message || 'Login failed.'; return; }
+                window.location.assign(result.redirect);
+            } catch (error) {
+                errorElement.textContent = 'Unable to connect right now. Please try again.';
+            } finally {
+                loginButton.disabled = false;
+                loginButton.textContent = 'Login';
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>

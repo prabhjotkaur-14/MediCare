@@ -1,0 +1,37 @@
+{
+  "name": "queueless-hospital-management",
+  "version": "2.0.0",
+  "private": true,
+  "description": "QueueLess Hospital Management System - Node.js, Express, MongoDB (Mongoose), JWT auth and Multer uploads",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed-admin.js",
+    "seed-admin": "node seed-admin.js",
+    "seed:reset": "node seed-admin.js --reset",
+    "build": "vite build",
+    "dev:client": "vite --host 0.0.0.0",
+    "test": "node test/queueLogic.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.16.0",
+    "multer": "^2.0.2",
+    "vite": "^6.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4"
+  }
+}

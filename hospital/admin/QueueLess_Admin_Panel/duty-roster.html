@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Duty Roster</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #07111f;
+            color: white;
+        }
+
+        header {
+            background: #111d2d;
+            padding: 20px 5%;
+            border-bottom: 1px solid #26364a;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1400px;
+            margin: 25px auto;
+        }
+
+        a.back {
+            color: #55aaff;
+            text-decoration: none;
+        }
+
+        .form {
+            background: #111d2d;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        input,
+        select {
+            padding: 11px;
+            border: 0;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 11px 16px;
+            border: 0;
+            border-radius: 6px;
+            background: #2388ff;
+            color: white;
+            cursor: pointer;
+        }
+
+        .delete {
+            background: #d9534f;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #111d2d;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 11px;
+            border-bottom: 1px solid #26364a;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            color: #55aaff;
+        }
+
+        .note {
+            color: #8998aa;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 800px) {
+
+            .form {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+
+        }
+
+    </style>
+
+    <script src="queueless-sync.js"></script>
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>
+            🕐 Duty Roster
+        </h1>
+
+    </header>
+
+
+    <div class="container">
+
+        <a class="back" href="admin-dashboard.html">
+            ← Back to Dashboard
+        </a>
+
+
+        <p class="note">
+            All doctors, nurses and hospital staff can be assigned
+            to one of three basic shifts.
+        </p>
+
+
+        <div class="form">
+
+            <input
+                id="name"
+                placeholder="Employee Name"
+            >
+
+
+            <select id="role">
+
+                <option>
+                    Doctor
+                </option>
+
+                <option>
+                    Nurse
+                </option>
+
+                <option>
+                    Cleaner
+                </option>
+
+                <option>
+                    Plumber
+                </option>
+
+                <option>
+                    Cook
+                </option>
+
+                <option>
+                    Security
+                </option>
+
+            </select>
+
+
+            <select id="shift">
+
+                <option>
+                    Morning: 8 AM - 4 PM
+                </option>
+
+                <option>
+                    Afternoon: 4 PM - 12 AM
+                </option>
+
+                <option>
+                    Night: 12 AM - 8 AM
+                </option>
+
+            </select>
+
+
+            <button onclick="add()">
+                Add Shift
+            </button>
+
+        </div>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        ID
+                    </th>
+
+                    <th>
+                        Name
+                    </th>
+
+                    <th>
+                        Role
+                    </th>
+
+                    <th>
+                        Shift
+                    </th>
+
+                    <th>
+                        Action
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="table">
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <script>
+
+        let data =
+            JSON.parse(localStorage.getItem("shifts")) || [
+
+                {
+                    id: "S001",
+                    name: "Dr. Rahul Sharma",
+                    role: "Doctor",
+                    shift: "Morning: 8 AM - 4 PM"
+                },
+
+                {
+                    id: "S002",
+                    name: "Priya Sharma",
+                    role: "Nurse",
+                    shift: "Afternoon: 4 PM - 12 AM"
+                },
+
+                {
+                    id: "S003",
+                    name: "Ramesh",
+                    role: "Cleaner",
+                    shift: "Night: 12 AM - 8 AM"
+                }
+
+            ];
+
+
+        function save() {
+
+            localStorage.setItem(
+                "shifts",
+                JSON.stringify(data)
+            );
+
+        }
+
+
+        function add() {
+
+            let name =
+                document.getElementById("name").value;
+
+
+            if (name == "") {
+
+                alert("Enter name");
+
+                return;
+
+            }
+
+
+            data.push({
+
+                id:
+                    "S" +
+                    String(data.length + 1).padStart(3, "0"),
+
+                name: name,
+
+                role:
+                    document.getElementById("role").value,
+
+                shift:
+                    document.getElementById("shift").value
+
+            });
+
+
+            save();
+
+            display();
+
+        }
+
+
+        function del(i) {
+
+            data.splice(i, 1);
+
+            save();
+
+            display();
+
+        }
+
+
+        function display() {
+
+            document.getElementById("table").innerHTML =
+
+                data.map(
+                    (x, i) => `
+
+                        <tr>
+
+                            <td>
+                                ${x.id}
+                            </td>
+
+                            <td>
+                                ${x.name}
+                            </td>
+
+                            <td>
+                                ${x.role}
+                            </td>
+
+                            <td>
+                                ${x.shift}
+                            </td>
+
+                            <td>
+
+                                <button
+                                    class="delete"
+                                    onclick="del(${i})"
+                                >
+                                    Delete
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    `
+                )
+                .join("");
+
+        }
+
+
+        save();
+
+        display();
+
+    </script>
+
+</body>
+
+</html>

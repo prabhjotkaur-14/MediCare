@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QueueLess | Live Queue</title><style>
+/* ============ queueless-theme.css (shared design system) ============ */
+/* ==========================================================================
+   queueless-theme.css
+   Shared design tokens + base components for QueueLess Page 3 and Page 4.
+   Restyled to match the MediCare landing page's dark "glass" design
+   system (navy background, blurred glow accents, translucent glass
+   cards, blue/teal brand gradient). Scoped only to the Book Appointment
+   and Live Queue pages.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand palette (from the MediCare landing page) ---- */
+  --ql-blue-600: #2589ff;
+  --ql-blue-500: #368fff;
+  --ql-blue-400: #55a9ff;
+  --ql-blue-300: #86bdff;
+  --ql-blue-100: rgba(37, 137, 255, 0.10);
+
+  --ql-teal-600: #20c9a6;
+  --ql-teal-500: #38d4bf;
+  --ql-teal-400: #55d8c5;
+  --ql-teal-100: rgba(56, 212, 191, 0.10);
+
+  --ql-red-600: #ff7272;
+  --ql-red-500: #ff8a8a;
+  --ql-red-100: rgba(255, 114, 114, 0.10);
+
+  --ql-green-600: #4ade80;
+  --ql-green-500: #6ee7a8;
+  --ql-green-100: rgba(74, 222, 128, 0.10);
+
+  --ql-amber-600: #ffb454;
+  --ql-amber-500: #ffc57a;
+  --ql-amber-100: rgba(255, 180, 84, 0.10);
+
+  /* ---- Surfaces & text (dark theme) ---- */
+  --ql-bg: #07111f;
+  --ql-surface: rgba(255, 255, 255, 0.045);
+  --ql-surface-strong: rgba(255, 255, 255, 0.07);
+  --ql-elevated: #101c2b;
+
+  --ql-border: rgba(255, 255, 255, 0.1);
+  --ql-border-strong: rgba(255, 255, 255, 0.15);
+
+  --ql-ink-900: #f3f6fa;   /* primary text, near-white */
+  --ql-ink-700: #c3ccd9;   /* labels / secondary text */
+  --ql-ink-500: #8c9aab;   /* muted body text */
+  --ql-ink-300: rgba(255, 255, 255, 0.15); /* used as a border tone */
+  --ql-ink-100: rgba(255, 255, 255, 0.045); /* subtle fill (stat blocks, disabled bg) */
+  --ql-white: #ffffff;     /* pure white — text on solid/gradient buttons */
+
+  --ql-radius-lg: 22px;
+  --ql-radius-md: 13px;
+  --ql-radius-sm: 9px;
+
+  --ql-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --ql-shadow-hover: 0 25px 70px rgba(0, 0, 0, 0.45);
+
+  --ql-font: "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.ql-page {
+  margin: 0;
+  font-family: var(--ql-font);
+  background: var(--ql-bg);
+  color: var(--ql-ink-900);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Soft blurred glow accents, matching the landing page background */
+.ql-page::before {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: var(--ql-blue-600);
+  filter: blur(180px);
+  opacity: 0.12;
+  top: -150px;
+  right: -100px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ql-page::after {
+  content: "";
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: var(--ql-teal-600);
+  filter: blur(180px);
+  opacity: 0.08;
+  bottom: -150px;
+  left: -100px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ql-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Top bar ---------- */
+.ql-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: rgba(7, 17, 31, 0.78);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--ql-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.ql-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ql-ink-900);
+}
+
+.ql-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--ql-blue-600), var(--ql-teal-500));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  box-shadow: 0 8px 25px rgba(37, 137, 255, 0.25);
+}
+
+.ql-topbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---------- Layout shell ---------- */
+.ql-container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+.ql-page-header {
+  margin-bottom: 20px;
+}
+
+.ql-page-header h1 {
+  font-size: 24px;
+  margin: 0 0 4px;
+  color: var(--ql-ink-900);
+  letter-spacing: -0.5px;
+}
+
+.ql-page-header p {
+  margin: 0;
+  color: var(--ql-ink-500);
+  font-size: 14px;
+}
+
+/* ---------- Card (glassmorphism, matches hospital-card / queue-card) ---------- */
+.ql-card {
+  background: var(--ql-surface);
+  border-radius: var(--ql-radius-lg);
+  box-shadow: var(--ql-shadow);
+  padding: 24px;
+  border: 1px solid var(--ql-border);
+  backdrop-filter: blur(20px);
+}
+
+.ql-card + .ql-card {
+  margin-top: 18px;
+}
+
+/* ---------- Form elements ---------- */
+.ql-field {
+  margin-bottom: 18px;
+}
+
+.ql-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ql-ink-700);
+  margin-bottom: 6px;
+}
+
+.ql-field select,
+.ql-field input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--ql-radius-sm);
+  border: 1px solid var(--ql-border);
+  font-size: 14px;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--ql-ink-900);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ql-field select option {
+  background: var(--ql-elevated);
+  color: var(--ql-ink-900);
+}
+
+.ql-field select:focus,
+.ql-field input:focus {
+  outline: none;
+  border-color: var(--ql-blue-500);
+}
+
+.ql-field select:disabled {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ql-ink-500);
+  cursor: not-allowed;
+}
+
+.ql-field-error {
+  color: var(--ql-red-600);
+  font-size: 12px;
+  margin-top: 5px;
+  display: none;
+}
+
+.ql-field.ql-invalid select,
+.ql-field.ql-invalid input {
+  border-color: var(--ql-red-600);
+}
+
+.ql-field.ql-invalid .ql-field-error {
+  display: block;
+}
+
+.ql-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ---------- Priority toggle ---------- */
+.ql-priority-group {
+  display: flex;
+  gap: 12px;
+}
+
+.ql-priority-option {
+  flex: 1;
+  border: 1px solid var(--ql-border-strong);
+  border-radius: var(--ql-radius-md);
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ql-ink-700);
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.ql-priority-option input {
+  accent-color: var(--ql-teal-500);
+  width: 16px;
+  height: 16px;
+}
+
+.ql-priority-option.ql-selected {
+  border-color: var(--ql-teal-500);
+  background: var(--ql-teal-100);
+  color: var(--ql-teal-400);
+}
+
+.ql-priority-option.ql-emergency.ql-selected {
+  border-color: var(--ql-red-600);
+  background: var(--ql-red-100);
+  color: var(--ql-red-500);
+}
+
+/* ---------- Buttons ---------- */
+.ql-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--ql-radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.ql-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.ql-btn-primary {
+  background: linear-gradient(135deg, var(--ql-blue-600), #347ee5);
+  color: var(--ql-white);
+  box-shadow: 0 12px 30px rgba(37, 137, 255, 0.22);
+}
+
+.ql-btn-primary:hover:not(:disabled) {
+  transform: translateY(-3px);
+}
+
+.ql-btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ql-ink-900);
+  border: 1px solid var(--ql-border-strong);
+}
+
+.ql-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ql-btn-block {
+  width: 100%;
+}
+
+.ql-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+}
+
+/* ---------- Badges / status pills ---------- */
+.ql-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  border: 1px solid transparent;
+}
+
+.ql-badge-teal {
+  background: var(--ql-teal-100);
+  color: var(--ql-teal-400);
+  border-color: rgba(56, 212, 191, 0.22);
+}
+
+.ql-badge-red {
+  background: var(--ql-red-100);
+  color: var(--ql-red-500);
+  border-color: rgba(255, 114, 114, 0.22);
+}
+
+.ql-badge-green {
+  background: var(--ql-green-100);
+  color: var(--ql-green-500);
+  border-color: rgba(74, 222, 128, 0.22);
+}
+
+.ql-badge-amber {
+  background: var(--ql-amber-100);
+  color: var(--ql-amber-500);
+  border-color: rgba(255, 180, 84, 0.22);
+}
+
+/* ---------- Toast / confirmation ---------- */
+.ql-toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ql-elevated);
+  color: var(--ql-white);
+  padding: 14px 22px;
+  border-radius: var(--ql-radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--ql-border-strong);
+  box-shadow: var(--ql-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ql-toast.ql-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ql-toast-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ql-green-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  color: #07111f;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .ql-row {
+    grid-template-columns: 1fr;
+  }
+  .ql-priority-group {
+    flex-direction: column;
+  }
+  .ql-container {
+    padding: 20px 14px 48px;
+  }
+  .ql-actions {
+    flex-direction: column-reverse;
+    gap: 12px;
+    align-items: stretch;
+  }
+}
+
+/* ============ live-queue.css (page-specific) ============ */
+/* live-queue.css
+   Page-specific styling for the Live Queue Screen.
+   Base tokens/components come from queueless-theme.css */
+
+.ql-emergency-banner {
+  background: linear-gradient(135deg, var(--ql-red-600), #ff8a8a);
+  color: #2b0a0a;
+  padding: 12px 18px;
+  border-radius: var(--ql-radius-md);
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 16px rgba(255, 114, 114, 0.25);
+}
+
+/* ---------- Stat grid ---------- */
+.ql-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.ql-stat {
+  background: var(--ql-ink-100);
+  border-radius: var(--ql-radius-md);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+}
+
+.ql-stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: var(--ql-ink-500);
+}
+
+.ql-stat-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ql-ink-900);
+}
+
+.ql-stat-highlight {
+  color: var(--ql-teal-600);
+}
+
+/* ---------- Progress bar ---------- */
+.ql-progress-track {
+  height: 10px;
+  background: var(--ql-ink-100);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.ql-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ql-teal-500), var(--ql-blue-500));
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* ---------- Status banner ---------- */
+.ql-status-banner {
+  background: var(--ql-teal-100);
+  color: var(--ql-teal-600);
+  border-radius: var(--ql-radius-md);
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+}
+
+.ql-status-banner.ql-status-ready {
+  background: var(--ql-green-100);
+  color: var(--ql-green-600);
+}
+
+.ql-status-banner.ql-status-turn {
+  background: var(--ql-amber-100);
+  color: var(--ql-amber-600);
+}
+
+/* ---------- Queue visualization list ---------- */
+.ql-section-title {
+  font-size: 15px;
+  margin: 0 0 14px;
+  color: var(--ql-ink-700);
+}
+
+.ql-queue-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.ql-queue-item {
+  width: 100%;
+  max-width: 260px;
+  padding: 10px 16px;
+  border-radius: var(--ql-radius-sm);
+  background: var(--ql-ink-100);
+  color: var(--ql-ink-700);
+  font-weight: 700;
+  text-align: center;
+  font-size: 14px;
+  position: relative;
+}
+
+.ql-queue-item.ql-queue-you {
+  background: linear-gradient(135deg, var(--ql-teal-600), var(--ql-teal-500));
+  color: #07111f;
+  box-shadow: 0 6px 16px rgba(32, 201, 166, 0.35);
+  transform: scale(1.04);
+}
+
+.ql-queue-item.ql-queue-served {
+  background: var(--ql-green-100);
+  color: var(--ql-green-600);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.ql-queue-item.ql-queue-current {
+  border: 2px solid var(--ql-blue-500);
+  background: var(--ql-blue-100);
+  color: var(--ql-blue-600);
+}
+
+.ql-queue-arrow {
+  color: var(--ql-ink-300);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* ---------- Scheduled (future-dated) appointment view ---------- */
+.ql-scheduled-header {
+  margin-bottom: 12px;
+}
+
+.ql-scheduled-message {
+  color: var(--ql-ink-700);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+
+.ql-stats-grid-compact {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ql-scheduled-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 14px 16px;
+  background: var(--ql-ink-100);
+  border-radius: var(--ql-radius-md);
+}
+
+.ql-scheduled-details div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.ql-scheduled-details span {
+  color: var(--ql-ink-500);
+}
+
+.ql-scheduled-details strong {
+  color: var(--ql-ink-900);
+}
+
+/* ---------- "Your turn" flash alert ---------- */
+.ql-status-banner.ql-flash {
+  animation: ql-flash-pulse 0.6s ease-in-out 2;
+}
+
+@keyframes ql-flash-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 180, 84, 0.0); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 180, 84, 0.22); }
+}
+
+/* ---------- Secondary action row (copy link / no-show / cancel) ---------- */
+.ql-secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ql-btn-small {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.ql-btn-danger {
+  color: var(--ql-red-600);
+  border-color: var(--ql-red-100);
+}
+
+.ql-btn-danger:hover {
+  border-color: var(--ql-red-600);
+  background: var(--ql-red-100);
+}
+
+/* ---------- Storage warning banner ---------- */
+.ql-storage-warning {
+  background: var(--ql-amber-100);
+  color: var(--ql-amber-600);
+  border-radius: var(--ql-radius-md);
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* ---------- My Appointments list ---------- */
+.ql-appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ql-appointment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--ql-radius-md);
+  background: var(--ql-ink-100);
+  flex-wrap: wrap;
+}
+
+.ql-appointment-row.ql-appointment-active {
+  background: var(--ql-teal-100);
+  border: 1.5px solid var(--ql-teal-500);
+}
+
+.ql-appointment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.ql-appointment-info strong {
+  font-size: 14px;
+  color: var(--ql-ink-900);
+}
+
+.ql-appointment-info span {
+  color: var(--ql-ink-500);
+}
+
+/* ---------- Fade-in for main content once it's ready to render ---------- */
+.ql-fade-target {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.ql-fade-target.ql-ready {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .ql-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ql-stats-grid-compact {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ql-secondary-actions {
+    flex-direction: column;
+  }
+  .ql-secondary-actions .ql-btn {
+    width: 100%;
+  }
+  .ql-appointment-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+</style>
+</head>
+<body class="ql-page">
+
+  <!-- Top bar -->
+  <header class="ql-topbar">
+    <div class="ql-brand">
+      <span class="ql-brand-mark">Q</span>
+      QueueLess
+    </div>
+    <div class="ql-topbar-actions">
+      <button class="ql-btn ql-btn-secondary" id="backBtn" type="button">← Back</button>
+      <button class="ql-btn ql-btn-secondary" id="dashboardBtn" type="button">Dashboard</button>
+    </div>
+  </header>
+
+  <main class="ql-container">
+    <div class="ql-page-header">
+      <h1>Live Queue Screen</h1>
+      <p>Track your position in real time. This screen updates as the queue moves.</p>
+    </div>
+
+    <!-- Storage warning (e.g. private browsing / LocalStorage full) -->
+    <div class="ql-storage-warning" id="storageWarning" style="display:none;" role="alert">
+      ⚠️ Your changes couldn't be saved. Your browser's storage may be full or unavailable (e.g. private browsing).
+    </div>
+
+    <!-- Other appointments in this browser's history — only shown when there's more than one -->
+    <section class="ql-card ql-appointments-list-card" id="appointmentsListCard" style="display:none;">
+      <h2 class="ql-section-title">My Appointments</h2>
+      <div class="ql-appointments-list" id="appointmentsList"><!-- populated by JS --></div>
+    </section>
+
+    <!-- Shown only if no appointment is found in LocalStorage -->
+    <section class="ql-card" id="noAppointmentCard" style="display:none;">
+      <p>No appointment found. Please book an appointment first.</p>
+      <div class="ql-actions">
+        <span></span>
+        <button class="ql-btn ql-btn-primary" id="goBookBtn" type="button">Book Appointment</button>
+      </div>
+    </section>
+
+    <!-- Shown when the appointment is booked for a future date —
+         there is no live queue to track yet, so this replaces the
+         live simulation with a simple scheduled-appointment summary. -->
+    <div id="scheduledContent" class="ql-fade-target" style="display:none;">
+
+      <div class="ql-emergency-banner" id="scheduledEmergencyBanner" style="display:none;">
+        🚨 Emergency Priority — this patient will be fast-tracked on arrival
+      </div>
+
+      <section class="ql-card">
+        <div class="ql-scheduled-header">
+          <span class="ql-badge ql-badge-amber">📅 Scheduled Appointment</span>
+        </div>
+
+        <p class="ql-scheduled-message" id="scheduledMessage">
+          Your appointment is scheduled for a future date. Live queue tracking
+          will open on the day of your appointment.
+        </p>
+
+        <div class="ql-stats-grid ql-stats-grid-compact">
+          <div class="ql-stat">
+            <span class="ql-stat-label">Your Token</span>
+            <span class="ql-stat-value ql-stat-highlight" id="scheduledTokenValue">—</span>
+          </div>
+          <div class="ql-stat">
+            <span class="ql-stat-label">Date</span>
+            <span class="ql-stat-value" id="scheduledDateValue">—</span>
+          </div>
+          <div class="ql-stat">
+            <span class="ql-stat-label">Time</span>
+            <span class="ql-stat-value" id="scheduledTimeValue">—</span>
+          </div>
+        </div>
+
+        <div class="ql-scheduled-details">
+          <div><span>Department</span><strong id="scheduledDepartmentValue">—</strong></div>
+          <div><span>Doctor</span><strong id="scheduledDoctorValue">—</strong></div>
+        </div>
+
+        <div class="ql-status-banner" id="scheduledStatusBanner">
+          <span>Please come back on the day of your appointment to see your live queue position.</span>
+        </div>
+      </section>
+
+      <div class="ql-secondary-actions">
+        <button class="ql-btn ql-btn-secondary ql-btn-small" id="scheduledCopyLinkBtn" type="button">🔗 Copy Link</button>
+        <button class="ql-btn ql-btn-secondary ql-btn-small ql-btn-danger" id="scheduledCancelBtn" type="button">Cancel Appointment</button>
+      </div>
+
+      <div class="ql-actions">
+        <span class="ql-badge ql-badge-teal">Step 2 of 2 · Scheduled</span>
+        <button class="ql-btn ql-btn-secondary" id="scheduledBookAnotherBtn" type="button">Book Another Appointment</button>
+      </div>
+    </div>
+
+    <div id="queueContent" class="ql-fade-target" style="display:none;">
+
+      <!-- Emergency banner -->
+      <div class="ql-emergency-banner" id="emergencyBanner" style="display:none;">
+        🚨 Emergency Priority — this patient is being fast-tracked
+      </div>
+
+      <!-- Stat summary -->
+      <section class="ql-card">
+        <div class="ql-stats-grid">
+          <div class="ql-stat">
+            <span class="ql-stat-label">Current Token</span>
+            <span class="ql-stat-value" id="currentTokenValue">—</span>
+          </div>
+          <div class="ql-stat">
+            <span class="ql-stat-label">Your Token</span>
+            <span class="ql-stat-value ql-stat-highlight" id="patientTokenValue">—</span>
+          </div>
+          <div class="ql-stat">
+            <span class="ql-stat-label">People Before You</span>
+            <span class="ql-stat-value" id="peopleBeforeValue">—</span>
+          </div>
+          <div class="ql-stat">
+            <span class="ql-stat-label">Estimated Wait</span>
+            <span class="ql-stat-value" id="estimatedWaitValue">—</span>
+          </div>
+        </div>
+
+        <div class="ql-progress-track">
+          <div class="ql-progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="ql-status-banner" id="statusBanner" role="status" aria-live="polite">
+          <span id="statusText">Please stay nearby</span>
+        </div>
+      </section>
+
+      <!-- Queue visualization -->
+      <section class="ql-card">
+        <h2 class="ql-section-title">Queue Order</h2>
+        <div class="ql-queue-list" id="queueList"><!-- populated by JS --></div>
+      </section>
+
+      <div class="ql-secondary-actions">
+        <button class="ql-btn ql-btn-secondary ql-btn-small" id="copyLinkBtn" type="button">🔗 Copy Link</button>
+        <button class="ql-btn ql-btn-secondary ql-btn-small" id="noShowBtn" type="button" title="Prototype-only: simulates a patient ahead of you not showing up">⏭️ Simulate No-Show Ahead</button>
+        <button class="ql-btn ql-btn-secondary ql-btn-small ql-btn-danger" id="cancelBtn" type="button">Cancel Appointment</button>
+      </div>
+
+      <div class="ql-actions">
+        <span class="ql-badge ql-badge-teal">Step 2 of 2 · Live Queue</span>
+        <button class="ql-btn ql-btn-primary" id="refreshBtn" type="button">Refresh Queue</button>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="ql-toast" id="toast" role="status" aria-live="polite">
+    <span class="ql-toast-icon" id="toastIcon">✓</span>
+    <span id="toastText">Link copied!</span>
+  </div><script>
+/**
+ * live-queue.js (inlined)
+ * Page 4 — Live Queue Screen
+ *
+ * Now backed by a real Express + MongoDB API instead of LocalStorage.
+ * The appointment id comes from ?id=... in the URL — since the data now
+ * lives on the server, this link works from ANY browser/device, not just
+ * the one that booked it (the single biggest upgrade over the old
+ * LocalStorage-only version).
+ */
+(function () {
+  "use strict";
+
+  const API_BASE = window.location.origin + "/api";
+  const MY_BOOKINGS_KEY = "queueless_my_bookings";
+  const POLL_INTERVAL_MS = 8000; // auto-refresh the queue snapshot periodically
+
+  const appointmentsListCard = document.getElementById("appointmentsListCard");
+  const appointmentsList = document.getElementById("appointmentsList");
+
+  const noAppointmentCard = document.getElementById("noAppointmentCard");
+  const scheduledContent = document.getElementById("scheduledContent");
+  const queueContent = document.getElementById("queueContent");
+  const goBookBtn = document.getElementById("goBookBtn");
+  const backBtn = document.getElementById("backBtn");
+  const dashboardBtn = document.getElementById("dashboardBtn");
+  const refreshBtn = document.getElementById("refreshBtn");
+  const noShowBtn = document.getElementById("noShowBtn");
+  const cancelBtn = document.getElementById("cancelBtn");
+  const copyLinkBtn = document.getElementById("copyLinkBtn");
+  const scheduledBookAnotherBtn = document.getElementById("scheduledBookAnotherBtn");
+  const scheduledCancelBtn = document.getElementById("scheduledCancelBtn");
+  const scheduledCopyLinkBtn = document.getElementById("scheduledCopyLinkBtn");
+
+  const scheduledEmergencyBanner = document.getElementById("scheduledEmergencyBanner");
+  const scheduledMessage = document.getElementById("scheduledMessage");
+  const scheduledTokenValue = document.getElementById("scheduledTokenValue");
+  const scheduledDateValue = document.getElementById("scheduledDateValue");
+  const scheduledTimeValue = document.getElementById("scheduledTimeValue");
+  const scheduledDepartmentValue = document.getElementById("scheduledDepartmentValue");
+  const scheduledDoctorValue = document.getElementById("scheduledDoctorValue");
+
+  const emergencyBanner = document.getElementById("emergencyBanner");
+  const currentTokenValue = document.getElementById("currentTokenValue");
+  const patientTokenValue = document.getElementById("patientTokenValue");
+  const peopleBeforeValue = document.getElementById("peopleBeforeValue");
+  const estimatedWaitValue = document.getElementById("estimatedWaitValue");
+  const progressFill = document.getElementById("progressFill");
+  const statusBanner = document.getElementById("statusBanner");
+  const statusText = document.getElementById("statusText");
+  const queueList = document.getElementById("queueList");
+  const storageWarning = document.getElementById("storageWarning");
+
+  const toast = document.getElementById("toast");
+  const toastIcon = document.getElementById("toastIcon");
+  const toastText = document.getElementById("toastText");
+
+  const todayStr = new Date().toISOString().split("T")[0];
+  const requestedId = new URLSearchParams(window.location.search).get("id");
+
+  let appointment = null; // { id, patientName, department, doctor, date, time, priority, token, tokenNumber }
+  let queue = null;       // { currentTokenNumber, queuePosition, estimatedWait, status }
+  let hasTrackedTurnAlert = false;
+  let pollTimer = null;
+
+  init();
+
+  async function init() {
+    renderBookmarkedAppointmentsList();
+
+    if (!requestedId) {
+      showEmptyState();
+      return;
+    }
+
+    const ok = await loadAppointment(requestedId);
+    if (!ok) {
+      showEmptyState();
+      return;
+    }
+
+    if (appointment.date && appointment.date > todayStr) {
+      noAppointmentCard.style.display = "none";
+      queueContent.style.display = "none";
+      scheduledContent.style.display = "block";
+      renderScheduledView();
+      requestAnimationFrame(function () { scheduledContent.classList.add("ql-ready"); });
+    } else {
+      noAppointmentCard.style.display = "none";
+      scheduledContent.style.display = "none";
+      queueContent.style.display = "block";
+      render();
+      requestAnimationFrame(function () { queueContent.classList.add("ql-ready"); });
+      pollTimer = setInterval(pollQueue, POLL_INTERVAL_MS);
+    }
+  }
+
+  function showEmptyState() {
+    noAppointmentCard.style.display = "block";
+    scheduledContent.style.display = "none";
+    queueContent.style.display = "none";
+  }
+
+  /** Fetches the appointment + live queue snapshot from the backend. */
+  async function loadAppointment(id) {
+    try {
+      const res = await fetch(API_BASE + "/appointments/" + encodeURIComponent(id));
+      if (!res.ok) return false;
+      const data = await res.json();
+      appointment = data.appointment;
+      queue = data.queue;
+      storageWarning.style.display = "none";
+      return true;
+    } catch (e) {
+      storageWarning.style.display = "block";
+      return false;
+    }
+  }
+
+  /** Re-fetches just the queue snapshot (cheaper than reloading everything). */
+  async function refreshQueueSnapshot() {
+    try {
+      const url = API_BASE + "/queue/" + encodeURIComponent(appointment.department) + "/" +
+        encodeURIComponent(appointment.doctor) + "/" + encodeURIComponent(appointment.date) +
+        "/for/" + appointment.tokenNumber;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Request failed");
+      queue = await res.json();
+      storageWarning.style.display = "none";
+      return true;
+    } catch (e) {
+      storageWarning.style.display = "block";
+      return false;
+    }
+  }
+
+  async function pollQueue() {
+    if (!appointment || queue.status === "Your Turn") return;
+    const previousStatus = queue.status;
+    const ok = await refreshQueueSnapshot();
+    if (ok) renderLiveView(previousStatus);
+  }
+
+  /* ---------------------------------------------------------
+     "My Appointments": a local bookmark list (ids this browser
+     booked) — the appointment DATA itself lives on the server,
+     this is just a convenience index to repopulate the list.
+  --------------------------------------------------------- */
+  function getBookmarks() {
+    try {
+      const raw = localStorage.getItem(MY_BOOKINGS_KEY);
+      const ids = raw ? JSON.parse(raw) : [];
+      return Array.isArray(ids) ? ids : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function removeBookmark(id) {
+    try {
+      const ids = getBookmarks().filter(function (x) { return x !== id; });
+      localStorage.setItem(MY_BOOKINGS_KEY, JSON.stringify(ids));
+    } catch (e) { /* non-fatal */ }
+  }
+
+  async function renderBookmarkedAppointmentsList() {
+    const ids = getBookmarks();
+    if (ids.length < 2) {
+      appointmentsListCard.style.display = "none";
+      return;
+    }
+
+    let data;
+    try {
+      const res = await fetch(API_BASE + "/appointments?ids=" + ids.map(encodeURIComponent).join(","));
+      if (!res.ok) throw new Error("Request failed");
+      data = await res.json();
+    } catch (e) {
+      appointmentsListCard.style.display = "none";
+      return;
+    }
+
+    if (data.appointments.length < 2) {
+      appointmentsListCard.style.display = "none";
+      return;
+    }
+
+    appointmentsListCard.style.display = "block";
+    appointmentsList.innerHTML = "";
+
+    data.appointments.forEach(function (a) {
+      const isActive = requestedId && a.id === requestedId;
+      const row = document.createElement("div");
+      row.className = "ql-appointment-row" + (isActive ? " ql-appointment-active" : "");
+
+      const info = document.createElement("div");
+      info.className = "ql-appointment-info";
+      const dateLabel = a.date ? formatDisplayDate(a.date) : "—";
+      info.innerHTML = "<strong>" + escapeHtml(a.token) + " · " + escapeHtml(a.department) + "</strong>" +
+        "<span>" + escapeHtml(a.doctor) + " — " + escapeHtml(dateLabel) + (a.time ? ", " + escapeHtml(a.time) : "") + "</span>";
+      row.appendChild(info);
+
+      if (!isActive) {
+        const viewBtn = document.createElement("button");
+        viewBtn.type = "button";
+        viewBtn.className = "ql-btn ql-btn-secondary ql-btn-small";
+        viewBtn.textContent = "View";
+        viewBtn.addEventListener("click", function () {
+          window.location.href = "live-queue.html?id=" + encodeURIComponent(a.id);
+        });
+        row.appendChild(viewBtn);
+      } else {
+        const badge = document.createElement("span");
+        badge.className = "ql-badge ql-badge-teal";
+        badge.textContent = "Viewing";
+        row.appendChild(badge);
+      }
+
+      appointmentsList.appendChild(row);
+    });
+  }
+
+  function escapeHtml(value) {
+    const div = document.createElement("div");
+    div.textContent = value == null ? "" : String(value);
+    return div.innerHTML;
+  }
+
+  /* ---------------------------------------------------------
+     Future-dated appointment view
+  --------------------------------------------------------- */
+  function renderScheduledView() {
+    const isEmergency = appointment.priority === "Emergency";
+    scheduledEmergencyBanner.style.display = isEmergency ? "flex" : "none";
+
+    scheduledTokenValue.textContent = appointment.token;
+    scheduledDateValue.textContent = formatDisplayDate(appointment.date);
+    scheduledTimeValue.textContent = appointment.time;
+    scheduledDepartmentValue.textContent = appointment.department;
+    scheduledDoctorValue.textContent = appointment.doctor;
+
+    scheduledMessage.textContent = "Your appointment with " + appointment.doctor +
+      " (" + appointment.department + ") is scheduled for " + formatDisplayDate(appointment.date) +
+      ". Live queue tracking will open on the day of your appointment.";
+  }
+
+  function formatDisplayDate(isoDate) {
+    const parsed = new Date(isoDate + "T00:00:00");
+    if (isNaN(parsed.getTime())) return isoDate;
+    return parsed.toLocaleDateString(undefined, { weekday: "short", year: "numeric", month: "short", day: "numeric" });
+  }
+
+  function tokenPrefix() {
+    return appointment.priority === "Emergency" ? "E" : "A";
+  }
+
+  function formatToken(number) {
+    return tokenPrefix() + "-" + String(number).padStart(3, "0");
+  }
+
+  /* ---------------------------------------------------------
+     Live queue view
+  --------------------------------------------------------- */
+  function render() {
+    renderLiveView(null);
+  }
+
+  function renderLiveView(previousStatus) {
+    const isEmergency = appointment.priority === "Emergency";
+    emergencyBanner.style.display = isEmergency ? "flex" : "none";
+
+    currentTokenValue.textContent = formatToken(queue.currentTokenNumber);
+    patientTokenValue.textContent = appointment.token;
+    peopleBeforeValue.textContent = queue.queuePosition;
+    estimatedWaitValue.textContent = queue.estimatedWait + " min";
+
+    const totalSteps = Math.max(appointment.tokenNumber - (appointment.tokenNumber - queue.queuePosition - 1) + 1, 1);
+    const stepsDone = totalSteps - (queue.queuePosition + 1);
+    const progressPercent = Math.min(Math.max((stepsDone / totalSteps) * 100, 0), 100);
+    progressFill.style.width = progressPercent + "%";
+
+    updateStatusBanner();
+    renderQueueList();
+
+    if (queue.status === "Your Turn" && previousStatus !== "Your Turn" && !hasTrackedTurnAlert) {
+      hasTrackedTurnAlert = true;
+      triggerTurnAlert();
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    }
+  }
+
+  function updateStatusBanner() {
+    statusBanner.classList.remove("ql-status-ready", "ql-status-turn");
+
+    if (queue.status === "Your Turn") {
+      statusText.textContent = "It's your turn. Please proceed to the consultation room.";
+      statusBanner.classList.add("ql-status-turn");
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = "Queue Complete";
+      noShowBtn.disabled = true;
+    } else if (queue.status === "Next") {
+      statusText.textContent = "Your turn is next";
+      statusBanner.classList.add("ql-status-ready");
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = "Refresh Queue";
+      noShowBtn.disabled = false;
+    } else {
+      statusText.textContent = "Please stay nearby";
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = "Refresh Queue";
+      noShowBtn.disabled = false;
+    }
+  }
+
+  function triggerTurnAlert() {
+    statusBanner.classList.remove("ql-flash");
+    void statusBanner.offsetWidth;
+    statusBanner.classList.add("ql-flash");
+
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      const ctx = new AudioContextClass();
+      [880, 1046.5].forEach(function (frequency, index) {
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+        gain.gain.value = 0.0001;
+        const startTime = ctx.currentTime + index * 0.28;
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+        gain.gain.exponentialRampToValueAtTime(0.12, startTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.25);
+        oscillator.start(startTime);
+        oscillator.stop(startTime + 0.3);
+      });
+    } catch (e) {
+      console.warn("QueueLess: could not play turn alert sound.", e);
+    }
+  }
+
+  function renderQueueList() {
+    queueList.innerHTML = "";
+    const start = queue.currentTokenNumber;
+    const end = appointment.tokenNumber + 1;
+
+    for (let num = start; num <= end; num++) {
+      const item = document.createElement("div");
+      item.className = "ql-queue-item";
+      if (num === queue.currentTokenNumber) item.classList.add("ql-queue-current");
+      if (num === appointment.tokenNumber) {
+        item.classList.add("ql-queue-you");
+        item.textContent = formatToken(num) + " ← YOU";
+      } else {
+        item.textContent = formatToken(num);
+      }
+      queueList.appendChild(item);
+
+      if (num !== end) {
+        const arrow = document.createElement("div");
+        arrow.className = "ql-queue-arrow";
+        arrow.textContent = "↓";
+        queueList.appendChild(arrow);
+      }
+    }
+  }
+
+  /* ---------------------------------------------------------
+     Refresh / Simulate No-Show — these now move a SHARED queue
+     document on the server (POST /api/queue/.../advance), so
+     the queue moves for every patient watching this doctor's
+     queue, not just this one browser.
+  --------------------------------------------------------- */
+  async function advanceQueue(steps) {
+    const previousStatus = queue.status;
+    try {
+      const url = API_BASE + "/queue/" + encodeURIComponent(appointment.department) + "/" +
+        encodeURIComponent(appointment.doctor) + "/" + encodeURIComponent(appointment.date) + "/advance";
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ steps: steps })
+      });
+      if (!res.ok) throw new Error("Request failed");
+    } catch (e) {
+      storageWarning.style.display = "block";
+      return;
+    }
+    const ok = await refreshQueueSnapshot();
+    if (ok) renderLiveView(previousStatus);
+  }
+
+  refreshBtn.addEventListener("click", function () { advanceQueue(1); });
+  noShowBtn.addEventListener("click", function () { advanceQueue(2); });
+
+  /* ---------------------------------------------------------
+     Cancel Appointment
+  --------------------------------------------------------- */
+  async function cancelCurrentAppointment() {
+    if (!appointment) return;
+    if (!window.confirm("Cancel this appointment (" + appointment.token + ")? This can't be undone.")) return;
+
+    try {
+      const res = await fetch(API_BASE + "/appointments/" + encodeURIComponent(appointment.id), { method: "DELETE" });
+      if (!res.ok) throw new Error("Request failed");
+    } catch (e) {
+      showToast("Could not cancel — check your connection and try again.", "⚠");
+      return;
+    }
+
+    removeBookmark(appointment.id);
+    showToast("Appointment cancelled.", "🗑");
+    setTimeout(function () { window.location.href = "live-queue.html"; }, 700);
+  }
+
+  cancelBtn.addEventListener("click", cancelCurrentAppointment);
+  scheduledCancelBtn.addEventListener("click", cancelCurrentAppointment);
+
+  /* ---------------------------------------------------------
+     Copy Link — now genuinely shareable across devices, since
+     the appointment lives on the server, not in this browser.
+  --------------------------------------------------------- */
+  function copyShareableLink() {
+    if (!appointment) return;
+    const url = window.location.origin + window.location.pathname + "?id=" + encodeURIComponent(appointment.id);
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url)
+        .then(function () { showToast("Link copied to clipboard!", "🔗"); })
+        .catch(function () { window.prompt("Copy this link:", url); });
+    } else {
+      window.prompt("Copy this link:", url);
+    }
+  }
+
+  copyLinkBtn.addEventListener("click", copyShareableLink);
+  scheduledCopyLinkBtn.addEventListener("click", copyShareableLink);
+
+  function showToast(message, icon) {
+    toastText.textContent = message;
+    if (toastIcon) toastIcon.textContent = icon || "✓";
+    toast.classList.add("ql-show");
+    setTimeout(function () { toast.classList.remove("ql-show"); }, 2200);
+  }
+
+  /* ---------------------------------------------------------
+     Navigation
+  --------------------------------------------------------- */
+  backBtn.addEventListener("click", function () { window.location.href = "book-appointment.html"; });
+  dashboardBtn.addEventListener("click", function () { window.location.href = "patient-dashboard.html"; });
+  goBookBtn.addEventListener("click", function () { window.location.href = "book-appointment.html"; });
+  scheduledBookAnotherBtn.addEventListener("click", function () { window.location.href = "book-appointment.html"; });
+
+  window.addEventListener("beforeunload", function () {
+    if (pollTimer) clearInterval(pollTimer);
+  });
+
+})();
+</script>
+</body>
+</html>

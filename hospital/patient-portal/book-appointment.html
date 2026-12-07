@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QueueLess | Book Appointment</title><style>
+/* ============ queueless-theme.css (shared design system) ============ */
+/* ==========================================================================
+   queueless-theme.css
+   Shared design tokens + base components for QueueLess Page 3 and Page 4.
+   Restyled to match the MediCare landing page's dark "glass" design
+   system (navy background, blurred glow accents, translucent glass
+   cards, blue/teal brand gradient). Scoped only to the Book Appointment
+   and Live Queue pages.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand palette (from the MediCare landing page) ---- */
+  --ql-blue-600: #2589ff;
+  --ql-blue-500: #368fff;
+  --ql-blue-400: #55a9ff;
+  --ql-blue-300: #86bdff;
+  --ql-blue-100: rgba(37, 137, 255, 0.10);
+
+  --ql-teal-600: #20c9a6;
+  --ql-teal-500: #38d4bf;
+  --ql-teal-400: #55d8c5;
+  --ql-teal-100: rgba(56, 212, 191, 0.10);
+
+  --ql-red-600: #ff7272;
+  --ql-red-500: #ff8a8a;
+  --ql-red-100: rgba(255, 114, 114, 0.10);
+
+  --ql-green-600: #4ade80;
+  --ql-green-500: #6ee7a8;
+  --ql-green-100: rgba(74, 222, 128, 0.10);
+
+  --ql-amber-600: #ffb454;
+  --ql-amber-500: #ffc57a;
+  --ql-amber-100: rgba(255, 180, 84, 0.10);
+
+  /* ---- Surfaces & text (dark theme) ---- */
+  --ql-bg: #07111f;
+  --ql-surface: rgba(255, 255, 255, 0.045);
+  --ql-surface-strong: rgba(255, 255, 255, 0.07);
+  --ql-elevated: #101c2b;
+
+  --ql-border: rgba(255, 255, 255, 0.1);
+  --ql-border-strong: rgba(255, 255, 255, 0.15);
+
+  --ql-ink-900: #f3f6fa;   /* primary text, near-white */
+  --ql-ink-700: #c3ccd9;   /* labels / secondary text */
+  --ql-ink-500: #8c9aab;   /* muted body text */
+  --ql-ink-300: rgba(255, 255, 255, 0.15); /* used as a border tone */
+  --ql-ink-100: rgba(255, 255, 255, 0.045); /* subtle fill (stat blocks, disabled bg) */
+  --ql-white: #ffffff;     /* pure white — text on solid/gradient buttons */
+
+  --ql-radius-lg: 22px;
+  --ql-radius-md: 13px;
+  --ql-radius-sm: 9px;
+
+  --ql-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --ql-shadow-hover: 0 25px 70px rgba(0, 0, 0, 0.45);
+
+  --ql-font: "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.ql-page {
+  margin: 0;
+  font-family: var(--ql-font);
+  background: var(--ql-bg);
+  color: var(--ql-ink-900);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Soft blurred glow accents, matching the landing page background */
+.ql-page::before {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: var(--ql-blue-600);
+  filter: blur(180px);
+  opacity: 0.12;
+  top: -150px;
+  right: -100px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ql-page::after {
+  content: "";
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: var(--ql-teal-600);
+  filter: blur(180px);
+  opacity: 0.08;
+  bottom: -150px;
+  left: -100px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ql-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Top bar ---------- */
+.ql-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: rgba(7, 17, 31, 0.78);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--ql-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.ql-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ql-ink-900);
+}
+
+.ql-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--ql-blue-600), var(--ql-teal-500));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  box-shadow: 0 8px 25px rgba(37, 137, 255, 0.25);
+}
+
+.ql-topbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---------- Layout shell ---------- */
+.ql-container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+.ql-page-header {
+  margin-bottom: 20px;
+}
+
+.ql-page-header h1 {
+  font-size: 24px;
+  margin: 0 0 4px;
+  color: var(--ql-ink-900);
+  letter-spacing: -0.5px;
+}
+
+.ql-page-header p {
+  margin: 0;
+  color: var(--ql-ink-500);
+  font-size: 14px;
+}
+
+/* ---------- Card (glassmorphism, matches hospital-card / queue-card) ---------- */
+.ql-card {
+  background: var(--ql-surface);
+  border-radius: var(--ql-radius-lg);
+  box-shadow: var(--ql-shadow);
+  padding: 24px;
+  border: 1px solid var(--ql-border);
+  backdrop-filter: blur(20px);
+}
+
+.ql-card + .ql-card {
+  margin-top: 18px;
+}
+
+/* ---------- Form elements ---------- */
+.ql-field {
+  margin-bottom: 18px;
+}
+
+.ql-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ql-ink-700);
+  margin-bottom: 6px;
+}
+
+.ql-field select,
+.ql-field input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--ql-radius-sm);
+  border: 1px solid var(--ql-border);
+  font-size: 14px;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--ql-ink-900);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.ql-field select option {
+  background: var(--ql-elevated);
+  color: var(--ql-ink-900);
+}
+
+.ql-field select:focus,
+.ql-field input:focus {
+  outline: none;
+  border-color: var(--ql-blue-500);
+}
+
+.ql-field select:disabled {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ql-ink-500);
+  cursor: not-allowed;
+}
+
+.ql-field-error {
+  color: var(--ql-red-600);
+  font-size: 12px;
+  margin-top: 5px;
+  display: none;
+}
+
+.ql-field.ql-invalid select,
+.ql-field.ql-invalid input {
+  border-color: var(--ql-red-600);
+}
+
+.ql-field.ql-invalid .ql-field-error {
+  display: block;
+}
+
+.ql-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ---------- Priority toggle ---------- */
+.ql-priority-group {
+  display: flex;
+  gap: 12px;
+}
+
+.ql-priority-option {
+  flex: 1;
+  border: 1px solid var(--ql-border-strong);
+  border-radius: var(--ql-radius-md);
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ql-ink-700);
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.ql-priority-option input {
+  accent-color: var(--ql-teal-500);
+  width: 16px;
+  height: 16px;
+}
+
+.ql-priority-option.ql-selected {
+  border-color: var(--ql-teal-500);
+  background: var(--ql-teal-100);
+  color: var(--ql-teal-400);
+}
+
+.ql-priority-option.ql-emergency.ql-selected {
+  border-color: var(--ql-red-600);
+  background: var(--ql-red-100);
+  color: var(--ql-red-500);
+}
+
+/* ---------- Buttons ---------- */
+.ql-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--ql-radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.ql-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.ql-btn-primary {
+  background: linear-gradient(135deg, var(--ql-blue-600), #347ee5);
+  color: var(--ql-white);
+  box-shadow: 0 12px 30px rgba(37, 137, 255, 0.22);
+}
+
+.ql-btn-primary:hover:not(:disabled) {
+  transform: translateY(-3px);
+}
+
+.ql-btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ql-ink-900);
+  border: 1px solid var(--ql-border-strong);
+}
+
+.ql-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ql-btn-block {
+  width: 100%;
+}
+
+.ql-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+}
+
+/* ---------- Badges / status pills ---------- */
+.ql-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  border: 1px solid transparent;
+}
+
+.ql-badge-teal {
+  background: var(--ql-teal-100);
+  color: var(--ql-teal-400);
+  border-color: rgba(56, 212, 191, 0.22);
+}
+
+.ql-badge-red {
+  background: var(--ql-red-100);
+  color: var(--ql-red-500);
+  border-color: rgba(255, 114, 114, 0.22);
+}
+
+.ql-badge-green {
+  background: var(--ql-green-100);
+  color: var(--ql-green-500);
+  border-color: rgba(74, 222, 128, 0.22);
+}
+
+.ql-badge-amber {
+  background: var(--ql-amber-100);
+  color: var(--ql-amber-500);
+  border-color: rgba(255, 180, 84, 0.22);
+}
+
+/* ---------- Toast / confirmation ---------- */
+.ql-toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ql-elevated);
+  color: var(--ql-white);
+  padding: 14px 22px;
+  border-radius: var(--ql-radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--ql-border-strong);
+  box-shadow: var(--ql-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ql-toast.ql-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ql-toast-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ql-green-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  color: #07111f;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .ql-row {
+    grid-template-columns: 1fr;
+  }
+  .ql-priority-group {
+    flex-direction: column;
+  }
+  .ql-container {
+    padding: 20px 14px 48px;
+  }
+  .ql-actions {
+    flex-direction: column-reverse;
+    gap: 12px;
+    align-items: stretch;
+  }
+}
+
+/* ============ book-appointment.css (page-specific) ============ */
+/* book-appointment.css
+   Page-specific tweaks for the Book Appointment page.
+   Base tokens/components come from queueless-theme.css */
+
+#appointmentForm .ql-card {
+  padding: 0;
+}
+
+.ql-priority-option {
+  user-select: none;
+}
+
+.ql-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--ql-ink-500);
+}
+
+/* Reset native <fieldset>/<legend> chrome so it matches .ql-field styling */
+.ql-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 18px;
+}
+
+.ql-fieldset legend {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ql-ink-700);
+  margin-bottom: 6px;
+}
+</style>
+</head>
+<body class="ql-page">
+
+  <!-- Top bar -->
+  <header class="ql-topbar">
+    <div class="ql-brand">
+      <span class="ql-brand-mark">Q</span>
+      QueueLess
+    </div>
+    <div class="ql-topbar-actions">
+      <button class="ql-btn ql-btn-secondary" id="backBtn" type="button">← Back</button>
+    </div>
+  </header>
+
+  <main class="ql-container">
+    <div class="ql-page-header">
+      <h1>Book Appointment</h1>
+      <p>Select a department, doctor and time slot to get your queue token.</p>
+    </div>
+
+    <section class="ql-card">
+      <form id="appointmentForm" novalidate>
+
+        <div class="ql-field" id="field-patientName">
+          <label for="patientName">Patient Name</label>
+          <input type="text" id="patientName" name="patientName" placeholder="e.g. Aarav Mehta" autocomplete="name">
+          <div class="ql-field-error" role="alert" aria-live="polite">Please enter the patient's name.</div>
+        </div>
+
+        <div class="ql-row">
+          <div class="ql-field" id="field-department">
+            <label for="department">Department</label>
+            <select id="department" name="department">
+              <option value="" disabled selected>Select department</option>
+              <option value="Cardiology">Cardiology</option>
+              <option value="General Medicine">General Medicine</option>
+              <option value="Orthopedics">Orthopedics</option>
+              <option value="Dermatology">Dermatology</option>
+              <option value="Pediatrics">Pediatrics</option>
+            </select>
+            <div class="ql-field-error" role="alert" aria-live="polite">Please select a department.</div>
+          </div>
+
+          <div class="ql-field" id="field-doctor">
+            <label for="doctor">Doctor</label>
+            <select id="doctor" name="doctor" disabled>
+              <option value="" selected>Select department first</option>
+            </select>
+            <div class="ql-field-error" role="alert" aria-live="polite">Please select a doctor.</div>
+          </div>
+        </div>
+
+        <div class="ql-row">
+          <div class="ql-field" id="field-date">
+            <label for="date">Appointment Date</label>
+            <input type="date" id="date" name="date">
+            <p class="ql-hint">Pick using your browser's date picker — format shown may vary by device.</p>
+            <div class="ql-field-error" role="alert" aria-live="polite">Please choose a date.</div>
+          </div>
+
+          <div class="ql-field" id="field-time">
+            <label for="time">Time Slot</label>
+            <select id="time" name="time">
+              <option value="" disabled selected>Select time slot</option>
+              <option value="09:00 AM">09:00 AM</option>
+              <option value="09:30 AM">09:30 AM</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="10:30 AM">10:30 AM</option>
+              <option value="11:00 AM">11:00 AM</option>
+              <option value="11:30 AM">11:30 AM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="02:30 PM">02:30 PM</option>
+              <option value="03:00 PM">03:00 PM</option>
+              <option value="03:30 PM">03:30 PM</option>
+            </select>
+            <div class="ql-field-error" role="alert" aria-live="polite">Please choose a time slot.</div>
+          </div>
+        </div>
+
+        <fieldset class="ql-field ql-fieldset">
+          <legend>Priority</legend>
+          <div class="ql-priority-group">
+            <label class="ql-priority-option ql-selected" id="priorityNormalLabel">
+              <input type="radio" name="priority" value="Normal" checked>
+              Normal
+            </label>
+            <label class="ql-priority-option ql-emergency" id="priorityEmergencyLabel">
+              <input type="radio" name="priority" value="Emergency">
+              🚨 Emergency
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="ql-field" id="field-document">
+          <label for="document">Supporting Document (optional)</label>
+          <input type="file" id="document" name="document" accept=".jpg,.jpeg,.png,.webp,.pdf">
+          <p class="ql-hint">ID proof, referral letter or prior prescription — JPG, PNG, WEBP or PDF, up to 5MB.</p>
+          <div class="ql-field-error" role="alert" aria-live="polite"></div>
+        </div>
+
+        <div class="ql-actions">
+          <span class="ql-badge ql-badge-teal">Step 1 of 2 · Booking</span>
+          <button type="submit" class="ql-btn ql-btn-primary" id="confirmBtn">Confirm Appointment</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div class="ql-toast" id="toast" role="status" aria-live="polite">
+    <span class="ql-toast-icon">✓</span>
+    <span id="toastText">Appointment confirmed!</span>
+  </div><script>
+/**
+ * book-appointment.js (inlined)
+ * Page 3 — Book Appointment
+ *
+ * Now backed by a real Express + MongoDB API instead of LocalStorage.
+ * API_BASE defaults to this same origin's /api (works automatically when
+ * this file is served by the QueueLess backend via `npm start`).
+ */
+(function () {
+  "use strict";
+
+  const API_BASE = window.location.origin + "/api";
+  const MY_BOOKINGS_KEY = "queueless_my_bookings"; // local bookmark list of ids THIS browser booked
+
+  const departmentSelect = document.getElementById("department");
+  const doctorSelect = document.getElementById("doctor");
+  const dateInput = document.getElementById("date");
+  const timeSelect = document.getElementById("time");
+  const patientNameInput = document.getElementById("patientName");
+  const documentInput = document.getElementById("document");
+  const form = document.getElementById("appointmentForm");
+  const backBtn = document.getElementById("backBtn");
+  const toast = document.getElementById("toast");
+  const toastText = document.getElementById("toastText");
+
+  const priorityNormalLabel = document.getElementById("priorityNormalLabel");
+  const priorityEmergencyLabel = document.getElementById("priorityEmergencyLabel");
+  const timeField = document.getElementById("field-time");
+  const timeFieldError = timeField ? timeField.querySelector(".ql-field-error") : null;
+  const timeFieldErrorDefaultText = timeFieldError ? timeFieldError.textContent : "Please choose a time slot.";
+  const documentFieldError = document.querySelector("#field-document .ql-field-error");
+
+  const todayStr = new Date().toISOString().split("T")[0];
+  dateInput.setAttribute("min", todayStr);
+
+  let doctorsForSelectedDepartment = []; // cached from the last /api/doctors fetch
+
+  toggleTimeSlotField(isEmergencySelected());
+
+  /* ---------------------------------------------------------
+     Doctor dropdown: fetched live from the backend (GET
+     /api/doctors?department=...) instead of a hardcoded object,
+     so doctors can be added/removed without touching this page.
+  --------------------------------------------------------- */
+  departmentSelect.addEventListener("change", async function () {
+    const department = departmentSelect.value;
+    doctorSelect.innerHTML = "";
+    doctorSelect.disabled = true;
+
+    const loadingOpt = document.createElement("option");
+    loadingOpt.textContent = "Loading doctors…";
+    doctorSelect.appendChild(loadingOpt);
+
+    try {
+      const res = await fetch(API_BASE + "/doctors?department=" + encodeURIComponent(department));
+      if (!res.ok) throw new Error("Request failed");
+      const data = await res.json();
+      doctorsForSelectedDepartment = data.doctors.map(function (d) { return d.name; });
+    } catch (e) {
+      doctorsForSelectedDepartment = [];
+      doctorSelect.innerHTML = "";
+      const errOpt = document.createElement("option");
+      errOpt.textContent = "Could not load doctors — check your connection";
+      doctorSelect.appendChild(errOpt);
+      return;
+    }
+
+    doctorSelect.innerHTML = "";
+
+    if (doctorsForSelectedDepartment.length === 0) {
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.textContent = "No doctors available";
+      doctorSelect.appendChild(opt);
+      return;
+    }
+
+    doctorSelect.disabled = false;
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    placeholder.textContent = "Select doctor";
+    doctorSelect.appendChild(placeholder);
+
+    doctorsForSelectedDepartment.forEach(function (doctorName) {
+      const opt = document.createElement("option");
+      opt.value = doctorName;
+      opt.textContent = doctorName;
+      doctorSelect.appendChild(opt);
+    });
+
+    clearFieldError("field-doctor");
+    autoAssignNearestDoctor(isEmergencySelected());
+    refreshTimeSlotAvailability();
+  });
+
+  /* ---------------------------------------------------------
+     Priority radio visual selection
+  --------------------------------------------------------- */
+  document.querySelectorAll('input[name="priority"]').forEach(function (radio) {
+    radio.addEventListener("change", function () {
+      priorityNormalLabel.classList.toggle("ql-selected", radio.value === "Normal" && radio.checked);
+      priorityEmergencyLabel.classList.toggle("ql-selected", radio.value === "Emergency" && radio.checked);
+      if (radio.checked) {
+        if (radio.value === "Normal") {
+          priorityNormalLabel.classList.add("ql-selected");
+          priorityEmergencyLabel.classList.remove("ql-selected");
+        } else {
+          priorityEmergencyLabel.classList.add("ql-selected");
+          priorityNormalLabel.classList.remove("ql-selected");
+        }
+      }
+      toggleTimeSlotField(radio.value === "Emergency" && radio.checked);
+      if (radio.checked) {
+        autoAssignNearestDoctor(radio.value === "Emergency");
+      }
+    });
+  });
+
+  function isEmergencySelected() {
+    const checked = document.querySelector('input[name="priority"]:checked');
+    return !!checked && checked.value === "Emergency";
+  }
+
+  function autoAssignNearestDoctor(isEmergency) {
+    if (isEmergency) {
+      if (doctorsForSelectedDepartment.length > 0) {
+        doctorSelect.value = doctorsForSelectedDepartment[0];
+        clearFieldError("field-doctor");
+      }
+      doctorSelect.disabled = true;
+    } else if (doctorsForSelectedDepartment.length > 0) {
+      doctorSelect.disabled = false;
+    }
+  }
+
+  function toggleTimeSlotField(isEmergency) {
+    if (!timeField) return;
+    if (isEmergency) {
+      timeField.style.display = "none";
+      timeSelect.removeAttribute("required");
+      clearFieldError("field-time");
+    } else {
+      timeField.style.display = "";
+      if (timeFieldError) timeFieldError.textContent = timeFieldErrorDefaultText;
+      refreshTimeSlotAvailability();
+    }
+  }
+
+  /* ---------------------------------------------------------
+     Time-slot availability: fetched live from the backend
+     (GET /api/availability) which checks the real Appointment
+     collection — this is shared across every patient/device,
+     not just this browser.
+  --------------------------------------------------------- */
+  async function refreshTimeSlotAvailability() {
+    if (isEmergencySelected()) return;
+
+    const department = departmentSelect.value;
+    const doctor = doctorSelect.value;
+    const date = dateInput.value;
+    if (!department || !doctor || !date) return;
+
+    const previouslySelected = timeSelect.value;
+
+    let data;
+    try {
+      const res = await fetch(API_BASE + "/availability?department=" + encodeURIComponent(department) +
+        "&doctor=" + encodeURIComponent(doctor) + "&date=" + encodeURIComponent(date));
+      if (!res.ok) throw new Error("Request failed");
+      data = await res.json();
+    } catch (e) {
+      return; // network hiccup — leave the dropdown as-is rather than erroring the whole form
+    }
+
+    let selectedSlotNowInvalid = false;
+    let invalidReason = "";
+
+    Array.from(timeSelect.options).forEach(function (option) {
+      if (!option.value) return;
+      const slotInfo = data.slots.find(function (s) { return s.time === option.value; });
+      const unavailable = slotInfo && (slotInfo.booked || slotInfo.past);
+
+      option.disabled = !!unavailable;
+      if (slotInfo && slotInfo.booked) {
+        option.textContent = option.value + " (Already Booked)";
+      } else if (slotInfo && slotInfo.past) {
+        option.textContent = option.value + " (Time Passed)";
+      } else {
+        option.textContent = option.value;
+      }
+
+      if (unavailable && option.value === previouslySelected) {
+        selectedSlotNowInvalid = true;
+        invalidReason = slotInfo.booked
+          ? "That slot was just booked by another patient. Please choose another."
+          : "That time slot has already passed today. Please choose another.";
+      }
+    });
+
+    if (selectedSlotNowInvalid) {
+      timeSelect.value = "";
+      setFieldError("field-time");
+      if (timeFieldError) timeFieldError.textContent = invalidReason;
+    }
+  }
+
+  doctorSelect.addEventListener("change", refreshTimeSlotAvailability);
+  dateInput.addEventListener("change", refreshTimeSlotAvailability);
+  timeSelect.addEventListener("focus", refreshTimeSlotAvailability);
+
+  /* ---------------------------------------------------------
+     Validation helpers
+  --------------------------------------------------------- */
+  function setFieldError(fieldId) {
+    const field = document.getElementById(fieldId);
+    if (field) field.classList.add("ql-invalid");
+  }
+
+  function clearFieldError(fieldId) {
+    const field = document.getElementById(fieldId);
+    if (field) field.classList.remove("ql-invalid");
+  }
+
+  function clearAllErrors() {
+    ["field-patientName", "field-department", "field-doctor", "field-date", "field-time", "field-document"]
+      .forEach(clearFieldError);
+  }
+
+  function clientSideValidate() {
+    clearAllErrors();
+    let isValid = true;
+    const isEmergency = isEmergencySelected();
+
+    if (!patientNameInput.value.trim()) { setFieldError("field-patientName"); isValid = false; }
+    if (!departmentSelect.value) { setFieldError("field-department"); isValid = false; }
+    if (!doctorSelect.value) { setFieldError("field-doctor"); isValid = false; }
+    if (!dateInput.value) { setFieldError("field-date"); isValid = false; }
+    if (!isEmergency && !timeSelect.value) { setFieldError("field-time"); isValid = false; }
+
+    const file = documentInput.files[0];
+    if (file && file.size > 5 * 1024 * 1024) {
+      setFieldError("field-document");
+      if (documentFieldError) documentFieldError.textContent = "File is too large — max 5MB.";
+      isValid = false;
+    }
+
+    return isValid;
+  }
+
+  /* ---------------------------------------------------------
+     Unsaved-changes guard
+  --------------------------------------------------------- */
+  let formTouched = false;
+  let submittedSuccessfully = false;
+  form.addEventListener("input", function () { formTouched = true; });
+  form.addEventListener("change", function () { formTouched = true; });
+  window.addEventListener("beforeunload", function (event) {
+    if (formTouched && !submittedSuccessfully) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+  });
+
+  /* ---------------------------------------------------------
+     Bookmark list: remembers which appointment ids THIS browser
+     booked, purely so Page 4's "My Appointments" list has
+     something to show. The appointments themselves live on the
+     server — this is just a local index, not the source of truth.
+  --------------------------------------------------------- */
+  function addBookmark(id) {
+    try {
+      const raw = localStorage.getItem(MY_BOOKINGS_KEY);
+      const ids = raw ? JSON.parse(raw) : [];
+      if (!ids.includes(id)) ids.push(id);
+      localStorage.setItem(MY_BOOKINGS_KEY, JSON.stringify(ids));
+    } catch (e) {
+      // Non-fatal — the appointment is already safely saved server-side.
+    }
+  }
+
+  /* ---------------------------------------------------------
+     Form submit — POSTs multipart/form-data (so the optional
+     file upload rides along) to POST /api/appointments.
+  --------------------------------------------------------- */
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    if (!clientSideValidate()) return;
+
+    const confirmBtn = document.getElementById("confirmBtn");
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = "Booking…";
+
+    const formData = new FormData();
+    formData.append("patientName", patientNameInput.value.trim());
+    formData.append("department", departmentSelect.value);
+    formData.append("doctor", doctorSelect.value);
+    formData.append("date", dateInput.value);
+    formData.append("priority", isEmergencySelected() ? "Emergency" : "Normal");
+    if (!isEmergencySelected()) {
+      formData.append("time", timeSelect.value);
+    }
+    if (documentInput.files[0]) {
+      formData.append("document", documentInput.files[0]);
+    }
+
+    try {
+      const res = await fetch(API_BASE + "/appointments", { method: "POST", body: formData });
+      const data = await res.json();
+
+      if (!res.ok) {
+        if (data.fields) {
+          clearAllErrors();
+          Object.keys(data.fields).forEach(function (field) {
+            setFieldError("field-" + field);
+            const errEl = document.querySelector("#field-" + field + " .ql-field-error");
+            if (errEl) errEl.textContent = data.fields[field];
+          });
+          if (data.fields.time) refreshTimeSlotAvailability();
+        } else {
+          showToast(data.error || "Could not book the appointment. Please try again.");
+        }
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = "Confirm Appointment";
+        return;
+      }
+
+      addBookmark(data.appointment.id);
+      submittedSuccessfully = true;
+      showToast("Appointment confirmed! Your token is " + data.appointment.token);
+
+      setTimeout(function () {
+        window.location.href = "live-queue.html?id=" + encodeURIComponent(data.appointment.id);
+      }, 900);
+    } catch (e) {
+      showToast("Could not reach the server. Check your connection and try again.");
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = "Confirm Appointment";
+    }
+  });
+
+  function showToast(message) {
+    toastText.textContent = message;
+    toast.classList.add("ql-show");
+    setTimeout(function () { toast.classList.remove("ql-show"); }, 3000);
+  }
+
+  /* ---------------------------------------------------------
+     Navigation
+  --------------------------------------------------------- */
+  backBtn.addEventListener("click", function () {
+    window.location.href = "patient-dashboard.html";
+  });
+
+})();
+</script>
+</body>
+</html>
