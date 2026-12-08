@@ -12,6 +12,7 @@ dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const medicineRoutes = require("./routes/medicineRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 const authRoutes = require("./routes/authRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
 
 const app = express();
 
@@ -39,6 +40,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/medicines", medicineRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/payments", paymentRoutes);
 
 // Unknown Routes
 app.use((req, res) => {

@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 import Pharmacist from "./Pharmacist";
+import UpiPayment from "./UpiPayment";
 
 function App() {
   const [page, setPage] = useState("customer");
@@ -676,6 +677,16 @@ function App() {
                 Cancel
               </button>
             </form>
+
+            <UpiPayment
+              customerName={customerName}
+              customerPhone={customerPhone}
+              cart={cart}
+              onOrderCreated={() => {
+                setCart([]);
+                fetchMedicines();
+              }}
+            />
           </div>
         )}
 

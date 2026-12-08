@@ -1,5 +1,6 @@
 
 import { useEffect, useState, useCallback } from "react";
+import PharmacistPayments from "./PharmacistPayments";
 
 const API = "http://localhost:5000/api";
 
@@ -323,9 +324,18 @@ function Pharmacist() {
           >
             Manage Medicines
           </button>
+
+          <button
+            style={activeTab === "payments" ? styles.activeTab : styles.tab}
+            onClick={() => setActiveTab("payments")}
+          >
+            UPI Payments
+          </button>
         </div>
 
         {error && <p style={styles.error}>{error}</p>}
+
+        {activeTab === "payments" && <PharmacistPayments token={token} />}
 
         {activeTab === "orders" && (
           <section>
